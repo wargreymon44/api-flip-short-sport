@@ -1,0 +1,83 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/database/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  admin
+  user
+}
+
+enum FieldType {
+  StreetBas
+  halfNormal
+  fullNormal
+}
+
+model User {
+  user_id    Int      @id @default(autoincrement())
+  firstName  String
+  lastName   String
+  email      String   @unique
+  password   String
+  role       Role
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  bookings Booking[]
+  reviews  Review[]
+}
+
+model Fields {
+  field_id       Int       @id @default(autoincrement())
+  field_name     String
+  field_type     FieldType
+  price_per_hour Decimal
+  images         String
+  average_points Float
+
+  bookings Booking[]
+  reviews  Review[]
+}
+
+model Booking {
+  booking_id   Int      @id @default(autoincrement())
+  user_id      Int
+  field_id     Int
+  booking_date DateTime @db.Date
+  start_time   DateTime
+  end_time     DateTime
+  status       String
+
+  user  User   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  field Fields @relation(fields: [field_id], references: [field_id])
+
+  payments Payments[]
+}
+
+model Payments {
+  payment_id     Int      @id @default(autoincrement())
+  booking_id     Int
+  amount         Decimal
+  payment_status String
+  paid_at        DateTime @default(now())
+  url_payment    String
+
+  booking Booking @relation(fields: [booking_id], references: [booking_id], onDelete: Cascade)
+}
+
+model Review {
+  user_id   Int
+  fields_id Int
+  point     Float
+
+  user  User   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  field Fields @relation(fields: [fields_id], references: [field_id], onDelete: Cascade)
+
+  @@id([user_id, fields_id])
+}
