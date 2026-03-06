@@ -9,75 +9,83 @@ datasource db {
 }
 
 enum Role {
-  admin
-  user
+  Admin
+  User
 }
 
-enum FieldType {
+enum CourtType {
   StreetBas
-  halfNormal
-  fullNormal
+  HalfNormal
+  FullNormal
+}
+
+enum BookingStatus {
+  CanBooking
+  InProgress
+  Success
+  Failed
+  Cancel
 }
 
 model User {
-  user_id    Int      @id @default(autoincrement())
-  firstName  String
-  lastName   String
-  email      String   @unique
-  password   String
-  role       Role
-  created_at DateTime @default(now())
-  updated_at DateTime @updatedAt
+  userId    Int      @id @default(autoincrement())
+  firstName String
+  lastName  String
+  email     String   @unique
+  password  String
+  role      Role     @default(User)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   bookings Booking[]
   reviews  Review[]
 }
 
-model Fields {
-  field_id       Int       @id @default(autoincrement())
-  field_name     String
-  field_type     FieldType
-  price_per_hour Decimal
-  images         String
-  average_points Float
+model Court {
+  courtId       Int       @id @default(autoincrement())
+  courtName     String
+  courtType     CourtType
+  pricePerHour  Decimal   @db.Decimal(10, 2)
+  images        String
+  averagePoints Float     @default(0)
 
   bookings Booking[]
   reviews  Review[]
 }
 
 model Booking {
-  booking_id   Int      @id @default(autoincrement())
-  user_id      Int
-  field_id     Int
-  booking_date DateTime @db.Date
-  start_time   DateTime
-  end_time     DateTime
-  status       String
+  bookingId   Int           @id @default(autoincrement())
+  userId      Int
+  courtId     Int
+  bookingDate DateTime      @db.Date
+  startTime   DateTime
+  endTime     DateTime
+  status      BookingStatus
 
-  user  User   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
-  field Fields @relation(fields: [field_id], references: [field_id])
+  user  User  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  court Court @relation(fields: [courtId], references: [courtId], onDelete: Cascade)
 
   payments Payments[]
 }
 
 model Payments {
-  payment_id     Int      @id @default(autoincrement())
-  booking_id     Int
-  amount         Decimal
-  payment_status String
-  paid_at        DateTime @default(now())
-  url_payment    String
+  paymentId     Int      @id @default(autoincrement())
+  bookingId     Int
+  amount        Decimal  @db.Decimal(10, 2)
+  paymentStatus String
+  paidAt        DateTime @default(now())
+  urlPayment    String
 
-  booking Booking @relation(fields: [booking_id], references: [booking_id], onDelete: Cascade)
+  booking Booking @relation(fields: [bookingId], references: [bookingId], onDelete: Cascade)
 }
 
 model Review {
-  user_id   Int
-  fields_id Int
-  point     Float
+  userId  Int
+  courtId Int
+  point   Float
 
-  user  User   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
-  field Fields @relation(fields: [fields_id], references: [field_id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  court Court @relation(fields: [courtId], references: [courtId], onDelete: Cascade)
 
-  @@id([user_id, fields_id])
+  @@id([userId, courtId])
 }
