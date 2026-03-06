@@ -1,4 +1,10 @@
-import { IsAlphanumeric, IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import {
+  IsAlphanumeric,
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  MinLength,
+} from 'class-validator';
 import { Trim } from 'src/common/pipes/decorators/trim.decorator';
 
 export class CreateUserDto {
@@ -8,6 +14,7 @@ export class CreateUserDto {
   @Trim()
   email: string;
 
+  @MinLength(6, { message: 'Password must have at least 6 characters' })
   @IsAlphanumeric('en-US', {
     message: 'Password can contain only number and letter',
   })
