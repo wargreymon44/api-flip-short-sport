@@ -1,8 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dtos/create.user.dto';
 import { User } from 'src/database/generated/prisma/client';
 import { PrismaService } from 'src/database/prisma.service';
 import { BcryptService } from 'src/shared/security/services/bcrypt.service';
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 
 @Injectable()
 export class UserService {
@@ -16,8 +17,23 @@ export class UserService {
       createUserDto.password,
     );
 
-    return this.prisma.user.create({
-      data: { ...createUserDto, password: hashedPassword },
-    });
+    try {
+      const user = await this.prisma.user.create({
+        data: { ...createUserDto, password: hashedPassword },
+      });
+      return user;
+    } catch (error) {
+      if (
+        error instanceof PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException({
+          message: `Email: ${createUserDto.email} is already in use`,
+          code: 'EMAIL_ALREADY_EXISTS',
+        });
+      }
+
+      throw error;
+    }
   }
 }
