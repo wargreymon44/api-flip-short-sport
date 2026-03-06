@@ -13,12 +13,6 @@ enum Role {
   User
 }
 
-enum CourtType {
-  StreetBas
-  HalfNormal
-  FullNormal
-}
-
 enum BookingStatus {
   CanBooking
   InProgress
@@ -42,12 +36,11 @@ model User {
 }
 
 model Court {
-  courtId       Int       @id @default(autoincrement())
-  courtName     String
-  courtType     CourtType
-  pricePerHour  Decimal   @db.Decimal(10, 2)
+  courtId       Int     @id @default(autoincrement())
+  courtType     String
+  pricePerHour  Decimal @db.Decimal(10, 2)
   images        String
-  averagePoints Float     @default(0)
+  averagePoints Float   @default(0)
 
   bookings Booking[]
   reviews  Review[]
@@ -58,8 +51,8 @@ model Booking {
   userId      Int
   courtId     Int
   bookingDate DateTime      @db.Date
-  startTime   DateTime
-  endTime     DateTime
+  startTime   DateTime      @db.Time()
+  endTime     DateTime      @db.Time()
   status      BookingStatus
 
   user  User  @relation(fields: [userId], references: [userId], onDelete: Cascade)

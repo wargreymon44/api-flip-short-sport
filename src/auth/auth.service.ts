@@ -1,8 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { RegisterDto } from './dtos/register.dto';
 import { UserService } from 'src/user/user.service';
-import { User } from 'src/database/generated/prisma/client';
 import { LoginDto } from './dtos/login.dto';
+import { User } from 'src/database/generated/prisma/client';
 import { BcryptService } from 'src/shared/security/services/bcrypt.service';
 
 @Injectable()
@@ -15,7 +15,6 @@ export class AuthService {
   async register(registerDto: RegisterDto): Promise<void> {
     await this.userService.create(registerDto);
   }
-
   async login(
     loginDto: LoginDto,
   ): Promise<{ accessToken: string; user: User }> {
@@ -25,6 +24,7 @@ export class AuthService {
         message: 'The provided email or password is incorrect',
         code: 'AUTH_INVALID_CREDENTIALS',
       });
+
     const isMatch = await this.bcryptService.compare(
       loginDto.password,
       user.password,
@@ -32,7 +32,9 @@ export class AuthService {
     if (!isMatch)
       throw new UnauthorizedException({
         message: 'The provided email or password is incorrect',
-        code: 'INVALID_CREDENTIALS',
+        code: 'AUTH_INVALID_CREDENTIALS',
       });
+    const accessToken = 'xxx';
+    return { accessToken, user };
   }
 }
