@@ -50,9 +50,9 @@ model Booking {
   bookingId   Int           @id @default(autoincrement())
   userId      Int
   courtId     Int
-  bookingDate DateTime      @db.Date
-  startTime   DateTime      @db.Time()
-  endTime     DateTime      @db.Time()
+  bookingDate DateTime      @map("booking_date") @db.Date
+  startTime   DateTime      @map("start_time") @db.Time()
+  endTime     DateTime      @map("end_time") @db.Time()
   status      BookingStatus
 
   user  User  @relation(fields: [userId], references: [userId], onDelete: Cascade)

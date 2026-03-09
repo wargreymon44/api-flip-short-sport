@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
 import { BcryptService } from './services/bcrypt.service';
-import { AuthTokenService } from 'src/flat/shared/security/services/auth-token/auth-token.service';
+import { JwtModule } from '@nestjs/jwt';
+import { AuthTokenService } from './services/auth-token.service';
 
 @Module({
+  imports: [JwtModule],
   providers: [BcryptService, AuthTokenService],
   exports: [BcryptService, AuthTokenService],
 })

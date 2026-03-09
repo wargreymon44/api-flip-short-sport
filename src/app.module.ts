@@ -6,10 +6,15 @@ import { AuthGuard } from './auth/guards/auth.guard';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { SecurityModule } from './shared/security/security.module';
-import { AuthTokenService } from './flat/shared/security/services/auth-token/auth-token.service';
 
 @Module({
-  imports: [ConfigModule, DatabaseModule, AuthModule, UserModule, SecurityModule],
-  providers: [{ provide: APP_GUARD, useClass: AuthGuard }, AuthTokenService],
+  imports: [
+    ConfigModule,
+    DatabaseModule,
+    AuthModule,
+    UserModule,
+    SecurityModule,
+  ],
+  providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })
 export class AppModule {}

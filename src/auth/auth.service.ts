@@ -4,12 +4,14 @@ import { UserService } from 'src/user/user.service';
 import { LoginDto } from './dtos/login.dto';
 import { User } from 'src/database/generated/prisma/client';
 import { BcryptService } from 'src/shared/security/services/bcrypt.service';
+import { AuthTokenService } from 'src/shared/security/services/auth-token.service';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly userService: UserService,
     private readonly bcryptService: BcryptService,
+    private readonly authTokenService: AuthTokenService,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<void> {
@@ -17,7 +19,7 @@ export class AuthService {
   }
   async login(
     loginDto: LoginDto,
-  ): Promise<{ accessToken: string; user: User }> {
+  ): Promise<{ accessToken: string; user: Omit<User, 'password'> }> {
     const user = await this.userService.findByEmail(loginDto.email);
     if (!user)
       throw new UnauthorizedException({
@@ -32,9 +34,13 @@ export class AuthService {
     if (!isMatch)
       throw new UnauthorizedException({
         message: 'The provided email or password is incorrect',
-        code: 'AUTH_INVALID_CREDENTIALS',
+        code: 'INVALID_CREDENTIALS',
       });
-    const accessToken = 'xxx';
-    return { accessToken, user };
+    const accessToken = await this.authTokenService.sign({
+      sub: user.firstName,
+      email: user.email,
+    });
+    const { password, ...rest } = user;
+    return { accessToken, user: rest };
   }
 }
