@@ -10,17 +10,20 @@ import { AuthService } from './auth.service';
 import { RegisterDto } from './dtos/register.dto';
 import { LoginDto } from './dtos/login.dto';
 import { User } from 'src/database/generated/prisma/client';
+import { Public } from './decorators/public.decorator';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @Public()
   @Post('register')
   async register(@Body() registerDto: RegisterDto): Promise<string> {
     await this.authService.register(registerDto);
     return 'Account create Successfully';
   }
 
+  @Public()
   @HttpCode(HttpStatus.OK)
   @Post('login')
   async login(
