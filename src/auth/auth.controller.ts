@@ -11,6 +11,9 @@ import { RegisterDto } from './dtos/register.dto';
 import { LoginDto } from './dtos/login.dto';
 import { User } from 'src/database/generated/prisma/client';
 import { Public } from './decorators/public.decorator';
+import { CurrentUser } from './decorators/current.user.decorator';
+import type { JwtPayload } from './types/jwt-payload.type';
+import { UserWithoutPassword } from 'src/user/types/user.type';
 
 @Controller('auth')
 export class AuthController {
@@ -33,5 +36,9 @@ export class AuthController {
   }
 
   @Get('me')
-  async getCurrentUser() {}
+  async getCurrentUser(
+    @CurrentUser() user: JwtPayload,
+  ): Promise<UserWithoutPassword> {
+    return this.authService.getCurrentUser(user.sub);
+  }
 }

@@ -22,7 +22,7 @@ enum BookingStatus {
 }
 
 model User {
-  userId    Int      @id @default(autoincrement())
+  userId    String   @id @default(uuid())
   firstName String
   lastName  String
   email     String   @unique
@@ -36,7 +36,7 @@ model User {
 }
 
 model Court {
-  courtId       Int     @id @default(autoincrement())
+  courtId       String  @id @default(uuid())
   courtType     String
   pricePerHour  Decimal @db.Decimal(10, 2)
   images        String
@@ -47,9 +47,9 @@ model Court {
 }
 
 model Booking {
-  bookingId   Int           @id @default(autoincrement())
-  userId      Int
-  courtId     Int
+  bookingId   String        @id @default(uuid())
+  userId      String
+  courtId     String
   bookingDate DateTime      @map("booking_date") @db.Date
   startTime   DateTime      @map("start_time") @db.Time()
   endTime     DateTime      @map("end_time") @db.Time()
@@ -62,8 +62,8 @@ model Booking {
 }
 
 model Payments {
-  paymentId     Int      @id @default(autoincrement())
-  bookingId     Int
+  paymentId     String   @id @default(uuid())
+  bookingId     String
   amount        Decimal  @db.Decimal(10, 2)
   paymentStatus String
   paidAt        DateTime @default(now())
@@ -73,8 +73,8 @@ model Payments {
 }
 
 model Review {
-  userId  Int
-  courtId Int
+  userId  String
+  courtId String
   point   Float
 
   user  User  @relation(fields: [userId], references: [userId], onDelete: Cascade)
