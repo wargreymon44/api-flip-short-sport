@@ -36,11 +36,11 @@ model User {
 }
 
 model Court {
-  courtId       String  @id @default(uuid())
+  courtId       String @id @default(uuid())
   courtType     String
-  pricePerHour  Decimal @db.Decimal(10, 2)
+  pricePerHour  Float
   images        String
-  averagePoints Float   @default(0)
+  averagePoints Float  @default(0)
 
   bookings Booking[]
   reviews  Review[]
