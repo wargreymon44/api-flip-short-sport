@@ -21,10 +21,14 @@ export class CourtService {
         courtType: createDto.courtType,
         pricePerHour: createDto.pricePerHour,
         images: data.secure_url,
+        description: createDto.description,
       },
     });
   }
   getAllCourt() {
     return this.prismaService.court.findMany();
+  }
+  getDetailCourt(courtId: string) {
+    return this.prismaService.court.findUnique({ where: { courtId } });
   }
 }

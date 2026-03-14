@@ -9,4 +9,8 @@ export class CreateCourtDto {
   @IsNumber()
   @Type(() => Number)
   pricePerHour: number;
+
+  @IsString()
+  @IsNotEmpty()
+  description: string;
 }

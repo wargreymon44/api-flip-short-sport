@@ -38,6 +38,7 @@ model User {
 model Court {
   courtId       String @id @default(uuid())
   courtType     String
+  description   String
   pricePerHour  Float
   images        String
   averagePoints Float  @default(0)

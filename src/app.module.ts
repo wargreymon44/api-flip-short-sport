@@ -10,6 +10,7 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
 import { CourtModule } from './courts/court.module';
 import { UploadController } from './shared/upload/upload.controller';
 import { UploadModule } from './shared/upload/upload.module';
+import { BookingModule } from './booking/booking.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { UploadModule } from './shared/upload/upload.module';
     SecurityModule,
     CourtModule,
     UploadModule,
+    BookingModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthGuard },

@@ -2,6 +2,8 @@ import {
   Body,
   Controller,
   Get,
+  Param,
+  ParseUUIDPipe,
   Post,
   UploadedFile,
   UseInterceptors,
@@ -25,8 +27,13 @@ export class CourtController {
   }
 
   @Public()
-  @Get('')
+  @Get()
   getAllCourt() {
     return this.courtService.getAllCourt();
+  }
+  @Public()
+  @Get('/detail/:courtId')
+  getDetailCourt(@Param('courtId', ParseUUIDPipe) courtId: string) {
+    return this.courtService.getDetailCourt(courtId);
   }
 }
